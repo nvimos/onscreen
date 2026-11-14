@@ -76,6 +76,9 @@ local ColorTable = {
 
 local cc = ColorTable:new()
 
+-- Telescope matched chars: the Visual background orange (`hi Visual guibg` in lua/genja/hilite.vim).
+local TELESCOPE_MATCH_FG = '#eb831e'
+
 ---Highlight groups that the colorscheme doesn't set.
 function M.setup()
     vim.api.nvim_set_hl(0, 'Git', cc("#f14e32"):bold():t())
@@ -87,9 +90,10 @@ function M.setup()
     vim.api.nvim_set_hl(0, 'TelescopePromptNormal', cc('#AAAAAA'):t())
     vim.api.nvim_set_hl(0, 'TelescopePromptTitle',  cc('#AAAAAA'):t())
 
-    -- Matched chars in pickers: Visual's foreground and bold, no background.
-    local visual = vim.api.nvim_get_hl(0, { name = 'Visual', link = false })
-    vim.api.nvim_set_hl(0, 'TelescopeMatching', { fg = visual.fg, bold = visual.bold })
+    -- Matched chars in pickers: the Visual orange as text, bold, no background. Not Visual's own
+    -- foreground: that is dark text for the orange Visual background, and black on black here.
+    -- lua/genja/hilite.vim has the same orange as a fallback; change both.
+    vim.api.nvim_set_hl(0, 'TelescopeMatching', cc(TELESCOPE_MATCH_FG):bold():t())
 
     -- {{{ diffview: left side red, right side green
     -- Remove this fold, `M.diffview_colors`, `M.diffview_sides` below and the hook in lua/lazyp/git/diffview.lua to go back to the colorscheme's diff colors.

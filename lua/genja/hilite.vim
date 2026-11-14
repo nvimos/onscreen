@@ -42,6 +42,20 @@ hi MatchParen guifg=orange guibg=NONE
 hi MatchParen guisp=orange gui=bold,standout,underline
 hi Visual     guifg=#111111 guibg=#eb831e gui=bold
 
+" Telescope pickers. Fallback: lua/genja/hilite.lua (setup) sets the same colors; change both.
+" Text is the Normal gray, titles bold, borders dim, the selection and prompt prefix in the accent.
+hi TelescopeNormal         guifg=#aaaaaa
+hi TelescopePromptNormal   guifg=#aaaaaa
+hi TelescopePromptTitle    guifg=#aaaaaa gui=bold
+hi TelescopeResultsTitle   guifg=#aaaaaa gui=bold
+hi TelescopePreviewTitle   guifg=#aaaaaa gui=bold
+hi TelescopeTitle          guifg=#aaaaaa gui=bold
+hi TelescopeBorder         guifg=#606060 gui=bold
+hi TelescopeSelection      guifg=#b5642f
+hi TelescopeSelectionCaret guifg=#b5642f
+hi TelescopePromptPrefix   guifg=#af4805
+hi TelescopeMatching       guifg=#eb831e gui=bold
+
 
 hi Folded     guifg=#a38652 guibg=#141409
 hi FoldColumn guifg=#493423
