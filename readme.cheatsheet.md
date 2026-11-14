@@ -356,3 +356,7 @@ Languages on the fly (plug-wip/genja-completion011.nvim, lua/genja/lsp/init.lua;
     :EnableLang -off <lang>       turn it off: servers stop unless another language uses them
     :EnableLang -save <lang>      also save it in lua/genja/lsp/local.lua (with -off: saved as false)
     <F2> > lsp: EnableLang <lang>   when the buffer's filetype belongs to an off language
+
+Overseer task list (lua/lazyp/maybe/overseer.lua; the list buffer, :OverseerToggle)
+
+    R  restart the hovered task

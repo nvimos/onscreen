@@ -10,5 +10,11 @@ return {
 		opts = { -- lazy passes this to require('overseer').setup()
 				-- Every lua/overseer/template/**/*.lua is a template now; this one is only a helper.
 				disable_template_modules = { 'overseer.template.user.php_test' },
+				task_list = {
+					keymaps = {
+						-- Restart the hovered task; restart(true) stops it first if it runs.
+						['R'] = { 'keymap.run_action', opts = { action = 'restart' }, desc = 'Restart task' },
+					},
+				},
 		},
 }
