@@ -1,6 +1,6 @@
 -- relay (github.com/nvimos/relay): the Neovim side of the Ops desktop app; :NvimosServe lets Ops
 -- connect, :NvimosServeStop stops listening. The local checkout when present, else a clone.
-local checkout = vim.fs.normalize('~/es/nvimos-poc-backend')
+local checkout = vim.fs.normalize('~/ws/nvimos-relay')
 
 ---@type LazySpec
 return {

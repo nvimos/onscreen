@@ -65,7 +65,8 @@ if vim.fn.has('gui_running') == 1 then
     vim.o.listchars = 'tab: '
 else
     -- vim.o.listchars = 'eol:`' -- toggle visible-invisible
-    vim.o.listchars = 'eol: '
+    -- tab must be listed: with 'list' on and no tab: entry, tabs show as ^I
+    vim.o.listchars = 'eol: ,tab:  '
 end
 
 -- vim.o.listchars = 'space:_,tab:⩺ '
