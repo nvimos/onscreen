@@ -80,7 +80,8 @@ Paste search (plug-wip/genja-paste-ai.nvim, lua/lazyp/new/genja-paste-ai.lua, ke
     :PasteSearch [-provider name] [-save] [query]   no query: current line; :'<,'>PasteSearch: selection; alias :Wot
     :Google, :Perplexity, :Xty [query]   always that provider, current one unchanged
     <F2> lookup  paste search provider (current): <CR> switch for the session, <M-s> switch and save
-                 providers: perplexity, chatgpt, grok (query in the URL); gemini, manus (query copied, paste it)
+                 providers: perplexity, chatgpt, grok, claude, copilot, google-ai, google, bing, duckduckgo, yandex,
+                 yahoo, kagi, brave, startpage, stackoverflow (query in the URL); gemini, manus (query copied, paste it)
 
 Legend (legendary.nvim fork 0king/legendary.nvim, lua/lazyp/new/legendary.lua, keys in lua/genja/map-plugin/legendary.lua)
 
@@ -98,21 +99,26 @@ Floaterm commands (lua/genja/auto-alias.vim; :ClaudeFterm from plug-wip/genja-cl
     :LazygitFterm  :BashFterm  :PythonFterm  :RangerFterm  :ClaudeFterm
     :ClaudeFterm --chrome   flags at start, <Tab> completes: --model --effort
                             --permission-mode --add-dir --ide --verbose --no-chrome
+                            --fork-session --dangerously-skip-permissions
+    :ClaudeFterm -ax        claude with --ax-screen-reader
+    :ClaudeFterm -1, -one   no split: claude replaces the current window's buffer; again puts it back
     in the claude terminal (plug-wip/genja-claudefterm.nvim):
+    <C-q>  <C-j>  <C-Space>  back to the previous window
     <C-Left>  window on the left    <C-Right>  next tab    <C-Up>  normal mode
+    <M-[>     previous tab          <M-]>      next tab
+    <M-{>     previous window, like <C-q> (typed as Alt+Shift+[)
     one claude per project root (git root, else :pwd), named claude-<root>
     :ClaudeFterm!  <leader>mC   running claude terminals: <CR> show, <M-d> kill; also in <F2> (group claude)
     <F2> > AI: claude   :Ct, claude for this project in the current window, no split
-    <leader>pc  ask popup, same as <M-?>     <leader>pC  paste @file / selection (plugin/claude-fterm.lua)
+    <leader>pc  (n/x) ask popup, same as <M-?>     <leader>pC  (n/x) paste @file / selection (plugin/claude-fterm.lua)
 
 Ask popup (plug-wip/genja-ask.nvim; <M-?> in plugin/ask.lua, n/i/x; visual sends the selection)
 
     <C-CR>/<M-CR>/<C-s> send   <M-p> send to the claudefterm (any target)   <S-CR>/<C-j> newline   <C-p>/<C-n> history   <C-b> brief
-    <M-t> target: claude-p, claudefterm, gemini, copilot, aichat   <M-m> model   <M-e> effort
-    <M-s> save session (nvim yyyy.ww.d-ddd.hhmm)   <M-r> resume a saved one   <C-c> cancel
+    <M-t> target: claude-p, claudefterm, gemini, copilot, aichat, ollama   <M-m> model   <M-e> effort
+    <M-s> save session (nvim yyyy.ww.d-ddd.hhmm)   <M-r> resume a saved one   <C-c> cancel (while waiting)
+    <Esc>/q (normal) close, the draft is kept
     answer: <CR> follow-up   y yank   q/<Esc> close     log: ~/.claude/p-logs/nvim.log
-    <M-[>     previous tab          <M-]>      next tab
-    <M-{>     previous window, like <C-q> (typed as Alt+Shift+[)
 
 Code actions by kind (map-lsp.lua; visual mode sends the selection)
 
