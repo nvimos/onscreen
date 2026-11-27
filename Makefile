@@ -1,4 +1,5 @@
 include Makefile.lazy.mk
+include Makefile.startup.mk
 
 # explicit: the includes come first, so their first target (lazy's `all`) would win
 .DEFAULT_GOAL := refresh-spell

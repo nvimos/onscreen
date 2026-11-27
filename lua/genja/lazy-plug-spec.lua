@@ -65,6 +65,11 @@ require('lazy').setup({
 	change_detection = {
 		notify = false
 	},
+	-- `make startup-trace` sets GENJA_STARTUP_DIR: then profile the loader and every require
+	profiling = {
+		loader = vim.env.GENJA_STARTUP_DIR ~= nil,
+		require = vim.env.GENJA_STARTUP_DIR ~= nil,
+	},
 
 	--[[
 		dev = {
