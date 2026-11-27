@@ -307,8 +307,8 @@ local JIT_SECTIONS = {
         { 'leaves', 'leaves: where the time is spent' },
     },
     full = {
-        { 'owners', 'by owner: the plugin, config file, lazy.nvim or nvim runtime the sample was taken in' },
-        { 'lines', 'all lines: total at or below the line, self in the line itself' },
+        { 'owners', 'by owner: the plugin, config file or nvim runtime the sample was taken in, lazy.nvim left out' },
+        { 'lines', 'all lines but lazy.nvim: total at or below the line, self in the line itself' },
         { 'leaves', 'leaves: where the time is spent' },
     },
 }

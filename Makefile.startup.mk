@@ -66,7 +66,7 @@ startup-jitprof-plugins: ## sample N starts, median and mean per plugin and conf
 startup-jitprof-plugins-cat: ## print the last jitprof-plugins.txt and jitprof.txt from DIR
 	@foreach ($$f in '$(DIR)/jitprof-plugins.txt', '$(DIR)/jitprof.txt') { if (Test-Path $$f) { "== $$f"; Get-Content $$f; '' } }
 
-startup-jitprof-full: ## sample N starts, median and mean per line including nvim runtime and lazy, items under MIN ms left out
+startup-jitprof-full: ## sample N starts, median and mean per line including nvim runtime, not lazy, items under MIN ms left out
 	@Remove-Item -Recurse -Force '$(DIR)/jitprof-full-runs' -ErrorAction SilentlyContinue; New-Item -ItemType Directory -Force '$(DIR)/jitprof-full-runs' | Out-Null
 	@$$env:GENJA_STARTUP_DIR = '$(DIR)'; $$env:GENJA_STARTUP_SCOPE = 'full'; foreach ($$i in 1..$(N)) { $$env:GENJA_STARTUP_RAW = '$(DIR)/jitprof-full-runs/run-{0:D3}.tsv' -f $$i; $(NVIM) --cmd 'luafile $(JITPROF)' }
 	@$(NVIM) --clean -l '$(REPORT)' jitavg '$(DIR)/jitprof-full-runs' $(TOP) $(MIN) full | Tee-Object '$(DIR)/jitprof-full.txt'

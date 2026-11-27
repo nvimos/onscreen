@@ -27,13 +27,21 @@ local function add(t, k, n)
     t[k] = (t[k] or 0) + n
 end
 
+local LAZY_CORE = LAZY .. 'lazy.nvim/'
+
+-- lazy.nvim's own frames: nothing to fix there, so the full variant leaves them out and their time
+-- goes to the line that called into lazy
+local function is_lazy_core(frame)
+    return vim.startswith((frame:gsub('\\', '/')), LAZY_CORE)
+end
+
 -- owner of a frame: a plugin name or a config file; nvim's runtime and lazy.nvim are nil (skipped),
--- except in the full variant, where they own their frames like any plugin
+-- except in the full variant, where nvim's runtime owns its frames like any plugin
 local function owner_of(frame)
     local path = frame:gsub('\\', '/')
     if vim.startswith(path, LAZY) then
         local name = path:sub(#LAZY + 1):match('^([^/]+)')
-        if name == 'lazy.nvim' and not FULL then
+        if name == 'lazy.nvim' then
             return nil
         end
         return name
@@ -64,20 +72,26 @@ local function on_sample(thread, samples, _)
     local seen = {}
     local first = true
     for frame in stack:gmatch('[^;]+') do
-        if first then
-            add(leaves, short(frame), samples)
-            first = false
+        if not (FULL and is_lazy_core(frame)) then
+            if first then
+                add(leaves, short(frame), samples)
+                first = false
+            end
+            local o = owner_of(frame)
+            if o and not owner then
+                owner = o
+                add(selfs, short(frame), samples)
+            end
+            -- count a line once per sample, even when recursion repeats it
+            if (o or FULL) and not seen[frame] then
+                seen[frame] = true
+                add(lines, short(frame), samples)
+            end
         end
-        local o = owner_of(frame)
-        if o and not owner then
-            owner = o
-            add(selfs, short(frame), samples)
-        end
-        -- count a line once per sample, even when recursion repeats it
-        if (o or FULL) and not seen[frame] then
-            seen[frame] = true
-            add(lines, short(frame), samples)
-        end
+    end
+    if not owner and FULL then
+        -- only lazy.nvim on the stack (its own autocmds): left out like its frames
+        return
     end
     if not owner then
         if stack:find('lazy.nvim', 1, true) then
@@ -144,12 +158,12 @@ local function write()
     local scope = (FULL and 'full' or 'plugins')
     local out = { ('%s: %d samples, 1 ms each, from before init.vim to VeryLazy'):format(scope, total) }
     if FULL then
-        section(out, 'by owner: the plugin, config file, lazy.nvim or nvim runtime the sample was taken in', owners)
+        section(out, 'by owner: the plugin, config file or nvim runtime the sample was taken in, lazy.nvim left out', owners)
     else
         section(out, 'by owner: nearest plugin or config frame on the stack', owners)
     end
     if FULL then
-        lines_section(out, 'all lines: total at or below the line, self in the line itself')
+        lines_section(out, 'all lines but lazy.nvim: total at or below the line, self in the line itself')
     else
         lines_section(out, 'plugin and config lines: total at or below the line, self in the line or the nvim and lazy code it calls')
     end
