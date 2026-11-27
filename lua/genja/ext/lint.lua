@@ -499,7 +499,9 @@ end
 ---Register the WSL linter, the markdownlint config and the autocmds.
 function M.setup()
 	local lint = require('lint')
-	lint.linters.ansible_lint_wsl = ansible_lint_wsl()
+	-- a function: nvim-lint builds it when it first runs, so the WSL distro lookup (genja.lsp, the
+	-- whole LSP plugin) stays out of startup
+	lint.linters.ansible_lint_wsl = ansible_lint_wsl
 	lint.linters.drupal_check = {
 		name = 'drupal_check',
 		cmd = 'drupal-check', -- set per project in should_run()
