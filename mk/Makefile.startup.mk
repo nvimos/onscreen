@@ -1,6 +1,9 @@
 # Startup benchmark, trace and ranked report (lazy.nvim profile + nvim --startuptime).
-# Included from Makefile; alone: make -f Makefile.startup.mk help
+# Included from Makefile; alone: make -f mk/Makefile.startup.mk help (from the config root)
 # The root Makefile's recipes run in sh, so pwsh is set per target, not globally.
+
+# this file, wherever it is included from; help reads its ## lines
+STARTUP_MK := $(lastword $(MAKEFILE_LIST))
 
 STARTUP_TARGETS := help startup startup-cold startup-bench startup-trace startup-rank startup-tree startup-hints startup-jitprof-plugins startup-jitprof-plugins-cat startup-jitprof-full startup-jitp \
                    startup-clean startup-flush-luac startup-flush-files startup-get-rammap
@@ -82,7 +85,7 @@ startup-hints: ## startup-tree commands for the SLOW slowest plugins
 ##@ other
 
 help: ## this list
-	@Select-String -Path Makefile.startup.mk -Pattern '^##@ (.*)', '^([a-z-]+):.*## (.*)' | ForEach-Object { $$g = $$_.Matches[0].Groups; if ($$_.Line.StartsWith('##@')) { ''; $$g[1].Value } else { '  {0,-24} {1}' -f $$g[1].Value, $$g[2].Value } }
+	@Select-String -Path '$(STARTUP_MK)' -Pattern '^##@ (.*)', '^([a-z-]+):.*## (.*)' | ForEach-Object { $$g = $$_.Matches[0].Groups; if ($$_.Line.StartsWith('##@')) { ''; $$g[1].Value } else { '  {0,-24} {1}' -f $$g[1].Value, $$g[2].Value } }
 
 startup-clean: ## delete the logs in DIR
 	@Remove-Item -Recurse -Force '$(DIR)' -ErrorAction SilentlyContinue; exit 0
