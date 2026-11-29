@@ -66,7 +66,70 @@ aucmd({ 'BufEnter' }, { group = MyOil, callback = F.dynamic_dir_sort, pattern = 
 aucmd('User', { group = MyOil, pattern = 'OilActionsPre', callback = F.forget_deleted_buffers })
 -- }}}
 
-local oil_spec = {
+F = {}
+
+F.oil_opts = {
+    -- {{{ config, keymaps
+    skip_confirm_for_simple_edits = true,
+    default_file_explorer = true,     -- use oil instead of netrw
+    keymaps = require('genja.map-oil').keymaps,
+    -- }}}
+
+    -- {{{ ui layout (modal?)
+    float = {
+        border = 'rounded',
+        padding = 4,     -- around the floating window
+        max_width = 0,
+        max_height = 0,
+        win_options = { winblend = 0, },
+        -- This is the config that will be passed to nvim_open_win.
+        -- Change values here to customize the layout
+        override = function(conf) return conf; end,
+    },
+    -- }}}
+
+    -- {{{ ui main window (?)
+    win_options = {
+        concealcursor = 'nvic',
+        cursorcolumn = false,
+        conceallevel = 3,
+        foldcolumn = '2',     -- (sic) must be string
+        signcolumn = 'yes',
+        spell = false,
+        list = false,
+        wrap = false,
+    },
+    -- }}}
+
+    -- {{{ ui listing options (keep it lean)
+    -- todo: toggle ls -l mode
+    -- todo: toggle ls -1rt mode
+    -- todo: toggle du -sm * | sort -n mode
+    -- todo: toggle du -sm * mode (no sort, just show sizes)
+    -- todo: figure out how to hack recursive du -sm for dirs, and cache results for 1-2 hours
+    columns = {
+        { "size", },     -- even size is noise for the default view
+    },
+    -- }}}
+
+    -- {{{ listing options
+    view_options = {
+        is_hidden_file = genja_oily_is_hidden_file,
+        natural_order = false,
+        case_insensitive = true,
+        sort = {
+            { 'type', 'asc' },
+            { 'name', 'asc' },
+        },
+    }
+}
+-- }}}}
+
+if vim.fn.has('gui') == 1 then
+    table.insert(F.oil_opts.columns, { "icon", add_padding = false })
+end
+
+F.oil_spec = {
     'stevearc/oil.nvim',
 
     dependencies = { "nvim-tree/nvim-web-devicons" },
@@ -78,71 +141,13 @@ local oil_spec = {
     init = init_oil,
 
     ---@type oil.SetupOpts
-    opts = {
-
-        -- {{{ config, keymaps
-        skip_confirm_for_simple_edits = true,
-        default_file_explorer = true, -- use oil instead of netrw
-        keymaps = require('genja.map-oil').keymaps,
-        -- }}}
-
-        -- {{{ ui layout (modal?)
-        float = {
-            border = 'rounded',
-            padding = 4, -- around the floating window
-            max_width = 0,
-            max_height = 0,
-            win_options = { winblend = 0, },
-            -- This is the config that will be passed to nvim_open_win.
-            -- Change values here to customize the layout
-            override = function(conf) return conf; end,
-        },
-        -- }}}
-
-        -- {{{ ui main window (?)
-        win_options = {
-            concealcursor = 'nvic',
-            cursorcolumn = false,
-            conceallevel = 3,
-            foldcolumn = '2', -- (sic) must be string
-            signcolumn = 'yes',
-            spell = false,
-            list = false,
-            wrap = false,
-        },
-        -- }}}
-
-        -- {{{ ui listing options (keep it lean)
-        -- todo: toggle ls -l mode
-        -- todo: toggle ls -1rt mode
-        -- todo: toggle du -sm * | sort -n mode
-        -- todo: toggle du -sm * mode (no sort, just show sizes)
-        -- todo: figure out how to hack recursive du -sm for dirs, and cache results for 1-2 hours
-        columns = {
-            { "size", }, -- even size is noise for the default view
-            { "icon", add_padding = false },
-        },
-        -- }}}
-
-        -- {{{ listing options
-        view_options = {
-            is_hidden_file = genja_oily_is_hidden_file,
-            natural_order = false,
-            case_insensitive = true,
-            sort = {
-                { 'type', 'asc' },
-                { 'name', 'asc' },
-            },
-        },
-        -- }}}
-
-    },
+    opts = F.oil_opts,
 }
 
 ---@type LazySpec
 return {
 
-    oil_spec,
+    F.oil_spec,
 
     {
         -- oil's groups for which-key

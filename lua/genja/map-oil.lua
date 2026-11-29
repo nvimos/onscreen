@@ -44,20 +44,23 @@ M.keymaps = {
     ['<C-p>'] = O.preview_fit,
     ['å'] = O.preview_fit, -- jolemak-2026-quirk '<C-A-y>' '<C-M-y>' --> qwerty;altgr+p => jolemak;å
 
-    ['gga'] = O.git_add, -- note: gga/ggr make gg wait timeoutlen in oil buffers
+    ['gga']            = O.git_add, -- note: gga/ggr make gg wait timeoutlen in oil buffers
+    ['ggr']            = O.git_unstage,
+    ['ggc']            = O.git_commit,
+    ['ggC']            = O.git_commit_entry,
+    [']c']             = O.next_changed,
+    ['[c']             = O.prev_changed,
+    ['<C-S-p>']        = O.diff_preview,
+
     ['<LocalLeader>a'] = O.git_add,
-    ['ggr'] = O.git_unstage,
     ['<LocalLeader>r'] = O.git_unstage,
-    ['ggc'] = O.git_commit,
     ['<LocalLeader>c'] = O.git_commit,
-    ['ggC'] = O.git_commit_entry,
     ['<LocalLeader>C'] = O.git_commit_entry,
-    [']c'] = O.next_changed,
-    ['[c'] = O.prev_changed,
-    ['<C-S-p>'] = O.diff_preview,
+
     ['<LocalLeader>M'] = O.oily_hide,
     ['<LocalLeader>s'] = O.startdirs_add,
     ['<LocalLeader>S'] = O.startdirs_remove,
+
     ['<CR>'] = O.select_custom,
     ['<cr>'] = O.select_custom,
 }

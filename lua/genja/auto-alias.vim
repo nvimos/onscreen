@@ -10,7 +10,8 @@ command!                         Tm      tabmove +1
 command!                         Tmm     tabmove -1
 command!                         TM      tabmove -1
 
-command! DumpMappings :enew | put=execute('map')
+command! DumpMappings :enew | put=execute('map') | setlocal nomodified
+command! DumpHilights :enew | put=execute('hi')  | setlocal nomodified
 
 function! DumpMessages()
 	redir => messages

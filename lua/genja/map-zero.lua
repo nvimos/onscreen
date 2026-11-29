@@ -322,6 +322,7 @@ km('n', '<leader>ee', search_dir_of_file, nosi 'seek in `dirname`') -- for Oil
 -- Edit in dir-listing of current file {{{
 km('n', '<leader>e.', '<cmd>:edit %:p:h<cr>', nosi 'edit in `dirname`')
 km('n', '<c-->', '<cmd>:edit %:p:h<cr>', nosi 'edit in `dirname`')
+km('n', '<m-up>', '<cmd>:edit %:p:h<cr>', nosi 'edit in `dirname`')
 km('n', '<leader>et', '<cmd>:tabedit %:p:h<cr>', nosi 'tabedit `dirname`')
 
 --}}}
