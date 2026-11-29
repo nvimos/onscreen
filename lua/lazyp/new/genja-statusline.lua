@@ -45,9 +45,6 @@ return {
     'tox2ik/genja-statusline.nvim',
     dir = Wip.dir('genja-statusline.nvim'),
 
-    endabled = false,
-
-
     ---@type genja-statusline.Opts
     opts = {
         statusline = true,
