@@ -4,15 +4,7 @@
 """
 """
 
-
-highlight Normal guibg=#1E1E2E guifg=#CDD6F4  " Catppuccin Mocha
-highlight Normal guibg=#1A1B26 guifg=#C0CAF5  " Tokyo Night
-highlight Normal guibg=#0D1117 guifg=#E6EDF3  " GitHub Dark
-
-highlight Normal guibg=#0D1117  guifg=#C0CAF5 ctermbg=233 ctermfg=153 " Tokyo Night GitHub Dark
-colorscheme lunaperche
-
-" source <sfile>:h/lua/genja/hilite.vim
+set termguicolors " use gui colors also for terminal
 
 
 let maplocalleader = ","

@@ -61,6 +61,12 @@ hi Folded     guifg=#a38652 guibg=#141409
 hi FoldColumn guifg=#493423
 hi! link CursorLineFold FoldColumn
 
+
+hi Comment guifg=#5fafff
+hi Comment guifg=#75abc8
+hi Comment guifg=#63838a
+
+
 " Markdown headings, pale indigo. Fallback: lua/genja/hilite.lua (markdown_headings) sets the same
 " and re-applies it on ColorScheme. Only markdown's own groups: the syntax ones and the .markdown captures.
 "hi MdHeading guifg=#a5b4fc gui=bold " pale indigo, to go back to

@@ -5,13 +5,11 @@
 vim.g.mapleader      = ' '
 vim.g.maplocalleader = ','
 
-
--- -- new gui module
--- -- if vim.fn.has('nvim-0.13') == 1 then require('vim._core.ui2').enable({}) end ui2 ships with nvim 0.12
+local C = vim.fn.stdpath('config')
 
 local Safeload = require('genja.api').Safeload
 
-
+Safeload 'genja.colors'
 Safeload 'genja.env'
 Safeload 'genja.map-zero'           -- stable early maps, if config breaks
 Safeload 'genja.opt'                -- just static options
@@ -20,14 +18,12 @@ Safeload 'genja.fu'                 -- userfuncs
 
 require 'genja.fn'.win_chdir_home() -- cd ~ on windows
 
-local C = vim.fn.stdpath('config')
 vim.cmd('source ' .. C .. '/lua/genja/auto-alias.vim') -- aliases, onliners, autocommads, abbreviations
 vim.cmd('source ' .. C .. '/lua/genja/abbreviations.vim') -- abbreviations
-vim.cmd('source ' .. C .. '/lua/genja/hilite.vim')     -- colors
 vim.cmd('source ' .. C .. '/lua/genja/fn.vim')
 
+
 -- selene: allow(multiple_statements)
-Safeload('genja.hilite', function(m) m.setup() end)
 Safeload 'genja.ext.term' -- terminal cursor; after hilite, reads StatusLine color
 Safeload 'genja.auto' -- autocommads
 Safeload 'genja.lazy-plug-spec'
