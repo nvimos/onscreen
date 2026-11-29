@@ -35,11 +35,16 @@ local function pad(buf, win)
 end
 
 function M.setup()
-    -- vim.diagnostic._float.open does the work for open_float, the jump float and keymaps that hold
-    -- vim.diagnostic.open_float; it is private API, so check it is there and wrap it only once.
+    -- Wrap _float.open, not open_float: a keymap may already hold the original open_float, but that
+    -- looks up _float.open on every call, so it still gets the wrapper. Jump floats use it too.
+    -- _float is private and missing in nvim 0.12: the float keeps its default look there, silently.
+    -- From 0.13 on (dev builds too) it should exist; if not, warn: this wrapper needs fixing.
+    -- _genja_wrapped keeps a second setup() from wrapping the wrapper.
     local float = vim.diagnostic._float
     if type(float) ~= 'table' or type(float.open) ~= 'function' then
-        vim.notify(SRC .. 'vim.diagnostic._float.open not found, diagnostic float keeps NormalFloat', vim.log.levels.WARN)
+        if vim.fn.has('nvim-0.13') == 1 or vim.fn.has('nvim-0.14') == 1 then
+            vim.notify(SRC .. 'vim.diagnostic._float.open not found, diagnostic float keeps NormalFloat', vim.log.levels.WARN)
+        end
         return
     end
     if float._genja_wrapped then
