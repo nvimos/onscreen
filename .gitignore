@@ -19,3 +19,5 @@ lua/lazyp/maybe/*
 
 /todo-integrate-plugin
 .claude/worktrees/
+# Purrage
+doc-wip/readme.2026-11-28.release-remaining.md
